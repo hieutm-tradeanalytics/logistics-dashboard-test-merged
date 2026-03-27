@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Báo cáo Logistics Việt Nam 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0A1628;--bg2:#0F1F3D;--bg3:#152444;--bg4:#1A2D55;
+  --blue:#2D8FE8;--orange:#E8621A;--gold:#F0B429;--teal:#0FA3B1;--green:#2CB67D;--purple:#8B5CF6;--pink:#EC4899;
+  --text:#E8EDF5;--text2:#9BB3D0;--text3:#6B89A8;
+  --border:rgba(45,143,232,0.18);--border2:rgba(255,255,255,0.07);
+  --radius:12px;--radius2:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#0A1628 0%,#0F1F3D 50%,#152444 100%);border-bottom:1px solid var(--border);padding:18px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.site-header h1{font-family:'Playfair Display',serif;font-size:22px;color:#fff;letter-spacing:.5px}
+.site-header .subtitle{font-size:11px;color:var(--text2);margin-top:2px}
+.badge{background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.5px}
+
+/* NAV */
+.nav-tabs{background:var(--bg2);border-bottom:1px solid var(--border2);padding:0 24px;position:sticky;top:73px;z-index:99;display:flex;gap:4px;overflow-x:auto}
+.nav-tabs::-webkit-scrollbar{height:3px}
+.nav-tabs::-webkit-scrollbar-thumb{background:var(--blue)}
+.nav-btn{padding:14px 18px;border:none;background:none;color:var(--text2);font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .25s}
+.nav-btn.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
+.nav-btn:hover:not(.active){color:var(--text);border-bottom-color:rgba(45,143,232,.4)}
+
+/* MAIN */
+.tab-content{display:none;padding:28px 32px;max-width:1600px;margin:0 auto}
+.tab-content.active{display:block}
+
+/* SECTION TITLE */
+.section-title{font-family:'Playfair Display',serif;font-size:20px;color:#fff;margin-bottom:6px}
+.section-sub{font-size:12px;color:var(--text2);margin-bottom:20px;border-left:3px solid var(--blue);padding-left:10px}
+
+/* SUBSECTION LABEL */
+.subsec-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;margin-top:24px;display:flex;align-items:center;gap:8px}
+.subsec-label::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+/* KPI GRID */
+.kpi-grid{display:grid;gap:14px;margin-bottom:24px}
+.kpi-grid-5{grid-template-columns:repeat(5,1fr)}
+.kpi-grid-4{grid-template-columns:repeat(4,1fr)}
+.kpi-grid-3{grid-template-columns:repeat(3,1fr)}
+.kpi-grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1200px){.kpi-grid-5{grid-template-columns:repeat(3,1fr)}.kpi-grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.kpi-grid-5,.kpi-grid-4,.kpi-grid-3{grid-template-columns:repeat(2,1fr)}.kpi-grid-2{grid-template-columns:1fr}}
+
+.kpi-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s}
+.kpi-card:hover{border-color:var(--border);transform:translateY(-2px)}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi-card.blue::before{background:linear-gradient(90deg,var(--blue),var(--teal))}
+.kpi-card.orange::before{background:linear-gradient(90deg,var(--orange),var(--gold))}
+.kpi-card.gold::before{background:linear-gradient(90deg,var(--gold),#f7d070)}
+.kpi-card.teal::before{background:linear-gradient(90deg,var(--teal),var(--green))}
+.kpi-card.green::before{background:linear-gradient(90deg,var(--green),var(--teal))}
+.kpi-card.purple::before{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.kpi-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:800;line-height:1;margin-bottom:4px}
+.kpi-card.blue .kpi-value{color:var(--blue)}
+.kpi-card.orange .kpi-value{color:var(--orange)}
+.kpi-card.gold .kpi-value{color:var(--gold)}
+.kpi-card.teal .kpi-value{color:var(--teal)}
+.kpi-card.green .kpi-value{color:var(--green)}
+.kpi-card.purple .kpi-value{color:var(--purple)}
+.kpi-desc{font-size:11px;color:var(--text2)}
+
+/* CHARTS */
+.charts-grid{display:grid;gap:20px;margin-bottom:28px}
+.charts-grid-4{grid-template-columns:repeat(4,1fr)}
+.charts-grid-3{grid-template-columns:repeat(3,1fr)}
+.charts-grid-2{grid-template-columns:repeat(2,1fr)}
+.charts-grid-1{grid-template-columns:1fr}
+.chart-col-3{grid-column:span 3}
+.chart-col-2{grid-column:span 2}
+@media(max-width:1100px){.charts-grid-4,.charts-grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.charts-grid-4,.charts-grid-3,.charts-grid-2{grid-template-columns:1fr}}
+
+.chart-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:20px}
+.chart-title{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:14px;letter-spacing:.3px}
+.chart-wrap{position:relative;height:220px}
+.chart-wrap.tall{height:280px}
+.chart-wrap.short{height:160px}
+
+/* TABLES */
+.table-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+.table-card-header{padding:14px 20px;border-bottom:1px solid var(--border2);font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.3px;background:var(--bg4)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+table th{padding:10px 14px;text-align:left;font-weight:600;color:var(--text3);font-size:11px;letter-spacing:.5px;text-transform:uppercase;background:var(--bg4);border-bottom:1px solid var(--border2)}
+table td{padding:10px 14px;border-bottom:1px solid var(--border2);color:var(--text)}
+table tr:last-child td{border-bottom:none}
+table tr:hover td{background:rgba(45,143,232,.05)}
+.td-rank{font-weight:800;color:var(--gold);font-size:13px}
+.td-up{color:var(--green);font-weight:600}
+.td-down{color:var(--orange);font-weight:600}
+.badge-small{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.badge-blue{background:rgba(45,143,232,.2);color:var(--blue)}
+.badge-green{background:rgba(44,182,125,.2);color:var(--green)}
+.badge-orange{background:rgba(232,98,26,.2);color:var(--orange)}
+
+/* TIMELINE */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:900px){.timeline{grid-template-columns:repeat(2,1fr)}}
+.timeline-item{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:16px;position:relative;padding-left:50px}
+.timeline-num{position:absolute;left:14px;top:16px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.timeline-title{font-size:12px;font-weight:700;color:#fff;margin-bottom:6px}
+.timeline-text{font-size:11px;color:var(--text2);line-height:1.5}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:700px){.info-grid{grid-template-columns:1fr}}
+.info-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:18px}
+.info-card h4{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:10px;letter-spacing:.3px}
+.info-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.info-list li{font-size:12px;color:var(--text2);padding-left:16px;position:relative}
+.info-list li::before{content:'▸';position:absolute;left:0;color:var(--blue)}
+.info-list li strong{color:var(--text)}
+
+/* HIGHLIGHT BOX */
+.highlight-box{background:linear-gradient(135deg,rgba(45,143,232,.1),rgba(15,163,177,.08));border:1px solid rgba(45,143,232,.3);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px}
+.highlight-box h4{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.highlight-box p{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* COMPARISON TABLE */
+.compare-table{width:100%;border-collapse:collapse;font-size:12px}
+.compare-table th{padding:10px 14px;background:var(--bg4);color:var(--text3);font-size:11px;font-weight:600;text-align:left;letter-spacing:.5px;border-bottom:1px solid var(--border2)}
+.compare-table td{padding:10px 14px;border-bottom:1px solid var(--border2)}
+.compare-table tr:hover td{background:rgba(45,143,232,.04)}
+
+/* RADAR/SPECIAL */
+.stat-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border2)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{font-size:12px;color:var(--text2)}
+.stat-bar-wrap{flex:1;margin:0 12px;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.stat-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.stat-value{font-size:12px;font-weight:700;color:var(--text);min-width:40px;text-align:right}
+
+/* PILLS ROW */
+.pills-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;background:var(--bg4);border:1px solid var(--border2);color:var(--text2)}
+.pill.active{background:rgba(45,143,232,.15);border-color:var(--blue);color:var(--blue)}
+
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:900px){.factor-grid{grid-template-columns:repeat(2,1fr)}}
+.factor-card{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius2);padding:14px;display:flex;align-items:flex-start;gap:10px}
+.factor-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.factor-icon.pos{background:rgba(44,182,125,.15)}
+.factor-icon.neg{background:rgba(232,98,26,.15)}
+.factor-text h5{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.factor-text p{font-size:11px;color:var(--text2)}
+
+/* NEW DATA BADGE */
+.new-badge{display:inline-block;padding:1px 7px;background:rgba(240,180,41,.2);color:var(--gold);border:1px solid rgba(240,180,41,.4);border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.5px;margin-left:6px;vertical-align:middle}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+
+/* FOOTER */
+.tab-footer{margin-top:32px;padding:16px 0;border-top:1px solid var(--border2);font-size:11px;color:var(--text3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* RESPONSIVE */
+@media(max-width:600px){.tab-content{padding:16px}.site-header{padding:12px 16px}.site-header h1{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <h1>Báo cáo Logistics Việt Nam 2025</h1>
+    <div class="subtitle">Bộ Công Thương • SHS Research • Cập nhật dữ liệu 2025</div>
+  </div>
+  <span class="badge">BỘ CÔNG THƯƠNG</span>
+</header>
+
+<nav class="nav-tabs" id="navTabs">
+  <button class="nav-btn active" onclick="switchTab('tab1',this)">🌐 Tổng quan thị trường</button>
+  <button class="nav-btn" onclick="switchTab('tab2',this)">🏗️ Hạ tầng Logistics</button>
+  <button class="nav-btn" onclick="switchTab('tab3',this)">🚚 Dịch vụ Logistics</button>
+  <button class="nav-btn" onclick="switchTab('tab4',this)">🏢 Doanh nghiệp & Khảo sát</button>
+  <button class="nav-btn" onclick="switchTab('tab5',this)">🤖 Logistics Thông Minh</button>
+  <button class="nav-btn" onclick="switchTab('tab6',this)">👥 Nhân lực & Địa phương</button>
+</nav>
+
+<!-- ============================= TAB 1: TỔNG QUAN ============================= -->
+<div class="tab-content active" id="tab1">
+  <div class="section-title">Tổng quan kinh tế & thị trường 2025</div>
+  <div class="section-sub">Nguồn: Bộ Công Thương, Tổng cục Thống kê, IATA, Fact.MR — Số liệu cả năm 2025</div>
+
+  <div class="subsec-label">Kinh tế vĩ mô</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Tăng trưởng GDP</div><div class="kpi-value">8,02%</div><div class="kpi-desc">Cả năm 2025</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Tổng XNK</div><div class="kpi-value">930</div><div class="kpi-desc">tỷ USD &nbsp;<strong style="color:var(--green)">+18,2%</strong></div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Xuất khẩu</div><div class="kpi-value">475</div><div class="kpi-desc">tỷ USD &nbsp;<strong style="color:var(--green)">+17%</strong></div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Nhập khẩu</div><div class="kpi-value">455</div><div class="kpi-desc">tỷ USD &nbsp;<strong style="color:var(--green)">+19,4%</strong></div></div>
+  </div>
+
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card green"><div class="kpi-label">FDI thực hiện</div><div class="kpi-value">27,6</div><div class="kpi-desc">tỷ USD &nbsp;<strong style="color:var(--green)">+9%</strong></div></div>
+    <div class="kpi-card blue"><div class="kpi-label">CPI bình quân</div><div class="kpi-value">3,31%</div><div class="kpi-desc">Trong mục tiêu &lt;4%</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Kim ngạch VN–TQ <span class="new-badge">MỚI</span></div><div class="kpi-value">144</div><div class="kpi-desc">tỷ USD 2024 — VN nhập siêu 82,8B</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">PMI Việt Nam</div><div class="kpi-value">>50</div><div class="kpi-desc">Đỉnh 54,7 — Mở rộng sản xuất</div></div>
+  </div>
+
+  <div class="subsec-label">Thị trường Logistics toàn cầu</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card purple"><div class="kpi-label">TT Logistics TG 2025</div><div class="kpi-value">11,23</div><div class="kpi-desc">nghìn tỷ USD</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Châu Á-TBD</div><div class="kpi-value">44,6%</div><div class="kpi-desc">Thị phần toàn cầu</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">TT Smart Logistics TG</div><div class="kpi-value">32,35</div><div class="kpi-desc">tỷ USD → 251,26B (2034, CAGR 22,8%)</div></div>
+    <div class="kpi-card green"><div class="kpi-label">TMĐT Việt Nam 2025 <span class="new-badge">MỚI</span></div><div class="kpi-value">31</div><div class="kpi-desc">tỷ USD — Top 10 TG, Top 3 ASEAN</div></div>
+  </div>
+
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Chỉ số sản xuất công nghiệp IIP (% tăng trưởng 2019–2025)</div><div class="chart-wrap"><canvas id="chartIIP"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Luân chuyển hàng hóa Q1 (tỷ tấn.km) & tăng trưởng %</div><div class="chart-wrap"><canvas id="chartLCHH"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">FDI thực hiện 2021–2025 (tỷ USD)</div><div class="chart-wrap"><canvas id="chartFDI"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Thị trường Logistics toàn cầu (nghìn tỷ USD) – Dự báo đến 2034</div><div class="chart-wrap"><canvas id="chartTTLog"></canvas></div></div>
+  </div>
+
+  <div class="charts-grid charts-grid-2">
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">XNK theo thị trường (tỷ USD)</div>
+      <table>
+        <tr><th>Thị trường</th><th>Xuất khẩu</th><th>Nhập khẩu</th><th>Cán cân</th></tr>
+        <tr><td><strong>Hoa Kỳ</strong></td><td>153,2</td><td>19,3</td><td class="td-up">+133,9</td></tr>
+        <tr><td><strong>EU</strong></td><td>60,5</td><td>17,6</td><td class="td-up">+42,9</td></tr>
+        <tr><td><strong>Trung Quốc</strong></td><td>70,4</td><td>186,0</td><td class="td-down">-115,6</td></tr>
+        <tr><td><strong>ASEAN</strong></td><td>52,6</td><td>60,5</td><td class="td-down">-7,9</td></tr>
+        <tr><td><strong>Hàn Quốc</strong></td><td>39,4</td><td>28,5</td><td class="td-up">+10,9</td></tr>
+        <tr><td><strong>Nhật Bản</strong></td><td>24,7</td><td>26,8</td><td class="td-down">-2,1</td></tr>
+      </table>
+    </div>
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Top mặt hàng xuất khẩu (triệu USD)</div>
+      <table>
+        <tr><th>#</th><th>Mặt hàng</th><th>Giá trị</th><th>Tăng</th></tr>
+        <tr><td class="td-rank">1</td><td>Điện tử, LK</td><td>107.748</td><td class="td-up">+48,4%</td></tr>
+        <tr><td class="td-rank">2</td><td>Máy móc, TB</td><td>59.047</td><td>—</td></tr>
+        <tr><td class="td-rank">3</td><td>Điện thoại</td><td>56.710</td><td>—</td></tr>
+        <tr><td class="td-rank">4</td><td>Dệt may</td><td>39.642</td><td>—</td></tr>
+        <tr><td class="td-rank">5</td><td>Giày dép</td><td>24.204</td><td>—</td></tr>
+        <tr><td class="td-rank">6</td><td>Gỗ & SP gỗ</td><td>17.205</td><td>—</td></tr>
+        <tr><td class="td-rank">7</td><td>Thủy sản</td><td>11.286</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-footer">
+    <span>Nguồn chính: Bộ Công Thương, TCTK, IATA, Fact.MR, SHS Research 2025</span>
+    <span>Cập nhật: 2025 | Ưu tiên: Nguồn nhà nước > SHS Research</span>
+  </div>
+</div>
+
+<!-- ============================= TAB 2: HẠ TẦNG ============================= -->
+<div class="tab-content" id="tab2">
+  <div class="section-title">Hạ tầng Logistics Việt Nam 2025</div>
+  <div class="section-sub">Nguồn: Bộ GTVT, Bộ Công Thương, ACV, Lloyd's List 2025, KPMG, SHS Research</div>
+
+  <!-- GROUP 1: Đường bộ & Đường sắt -->
+  <div class="subsec-label">🛣️ Hạ tầng đường bộ & đường sắt</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Đường cao tốc</div><div class="kpi-value">3.803</div><div class="kpi-desc">km tổng — thêm <strong>+1.491 km</strong> năm 2025</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Đường bộ 2030 (mục tiêu)</div><div class="kpi-value">5.000</div><div class="kpi-desc">km cao tốc — lộ trình QH đến 2030</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Đường sắt hiện hữu</div><div class="kpi-value">3.143</div><div class="kpi-desc">km / 277 ga — khổ 1.000mm</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Đường sắt tốc độ cao BN <span class="new-badge">MỚI</span></div><div class="kpi-value">1.541</div><div class="kpi-desc">km — tổng đầu tư ~67 tỷ USD</div></div>
+  </div>
+
+  <!-- GROUP 2: Cảng biển & Thủy nội địa -->
+  <div class="subsec-label">⚓ Hạ tầng cảng biển & đường thủy nội địa</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Cảng biển</div><div class="kpi-value">296</div><div class="kpi-desc">bến / ~900 triệu tấn/năm</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Container qua cảng 2025</div><div class="kpi-value">34,36</div><div class="kpi-desc">triệu TEU (+12% YoY) — Mục tiêu 2030: 42M TEU</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Thủy nội địa (quản lý QG)</div><div class="kpi-value">6.800</div><div class="kpi-desc">km / 42.000 km tổng mạng lưới</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Sản lượng ĐTNĐ 2025 <span class="new-badge">MỚI</span></div><div class="kpi-value">370,5</div><div class="kpi-desc">triệu tấn — 15,33% thị phần VT</div></div>
+  </div>
+
+  <!-- GROUP 3: Hàng không -->
+  <div class="subsec-label">✈️ Hạ tầng hàng không</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Tổng cảng hàng không</div><div class="kpi-value">22</div><div class="kpi-desc">CHK (10 quốc tế) — Mục tiêu 2030: 31 sân bay</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Long Thành GĐ1</div><div class="kpi-value">25M</div><div class="kpi-desc">HK/năm + <strong>1,2M tấn HH/năm</strong> — vận hành 2026</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Hành khách HK 2025E <span class="new-badge">MỚI</span></div><div class="kpi-value">86,8</div><div class="kpi-desc">triệu HK (CAGR ~10,7% đến 2034)</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Hàng hóa HK 2025E <span class="new-badge">MỚI</span></div><div class="kpi-value">356</div><div class="kpi-desc">nghìn tấn (+4,4% YoY) — CAGR 6,7%/năm đến 2029</div></div>
+  </div>
+
+  <!-- GROUP 4: Hiệu suất & Chi phí -->
+  <div class="subsec-label">📊 Hiệu suất & chi phí logistics</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card purple"><div class="kpi-label">LPI 2023</div><div class="kpi-value">3,30</div><div class="kpi-desc">Hạng <strong>43</strong> thế giới — mục tiêu Top 40 năm 2035</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Chi phí Logistics/GDP</div><div class="kpi-value">16–17%</div><div class="kpi-desc">Mục tiêu 2035: 12–15% GDP</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Vốn HT đến 2030 <span class="new-badge">MỚI</span></div><div class="kpi-value">266</div><div class="kpi-desc">tỷ USD — Năng lượng 136 | Metro 34,2 | ĐS 58,9</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Đầu tư cảng biển 2030 <span class="new-badge">MỚI</span></div><div class="kpi-value">13,7</div><div class="kpi-desc">tỷ USD — HP bổ sung 2,8M TEU từ 2025</div></div>
+  </div>
+
+  <!-- CHARTS ROW 1 -->
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Tiến độ xây dựng đường cao tốc theo giai đoạn (km)</div><div class="chart-wrap"><canvas id="chartCaotoc"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">LPI Việt Nam lịch sử 2007–2023 (điểm)</div><div class="chart-wrap"><canvas id="chartLPI"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">LPI ASEAN 2023 – So sánh (điểm)</div><div class="chart-wrap"><canvas id="chartLPIASEAN"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Chi phí Logistics/GDP – So sánh quốc tế (%)</div><div class="chart-wrap"><canvas id="chartChiphi"></canvas></div></div>
+  </div>
+
+  <!-- CHARTS ROW 2: NEW Data -->
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card">
+      <div class="chart-title">Đội bay Việt Nam 2024–2027F (chiếc) <span class="new-badge">MỚI</span></div>
+      <div class="chart-wrap"><canvas id="chartFleet"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Lộ trình hạ tầng 2025 → 2030 <span class="new-badge">MỚI</span></div>
+      <div class="chart-wrap"><canvas id="chartLotrinh"></canvas></div>
+    </div>
+  </div>
+
+  <!-- TOP CẢNG BIỂN -->
+  <div class="subsec-label">🏆 Xếp hạng cảng biển & sân bay</div>
+  <div class="charts-grid charts-grid-2">
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Top 3 cảng lọt Top 30 thế giới (Lloyd's List 2025)</div>
+      <table>
+        <tr><th>Cảng</th><th>Hạng TG</th><th>TEU (triệu)</th><th>Tăng trưởng</th></tr>
+        <tr><td><strong>TP.HCM</strong></td><td class="td-rank">#22</td><td>9,1M</td><td class="td-up">+23,8%</td></tr>
+        <tr><td><strong>Hải Phòng</strong></td><td class="td-rank">#29</td><td>7,1M</td><td class="td-up">+12,8%</td></tr>
+        <tr><td><strong>Cái Mép</strong></td><td class="td-rank">#30</td><td>>7M</td><td class="td-up">+29,2%</td></tr>
+      </table>
+      <div style="padding:8px 14px;font-size:10px;color:var(--text3)">⚠️ Xếp hạng Lloyd's List 2025 (không dùng số 2024)</div>
+    </div>
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Top sân bay hàng hóa 2025 (nghìn tấn)</div>
+      <table>
+        <tr><th>Sân bay</th><th>Sản lượng</th><th>Tăng trưởng</th></tr>
+        <tr><td><strong>Nội Bài</strong></td><td>921k tấn</td><td class="td-up">+22,7%</td></tr>
+        <tr><td><strong>Tân Sơn Nhất</strong></td><td>597k tấn</td><td class="td-up">+6,4%</td></tr>
+        <tr><td><strong>Đà Nẵng</strong></td><td>37k tấn</td><td class="td-up">+85,1%</td></tr>
+      </table>
+      <div style="padding:8px 14px;font-size:10px;color:var(--text3)">Long Thành GĐ1 vận hành 2026: +1,2M tấn HH/năm</div>
+    </div>
+  </div>
+
+  <!-- SO SÁNH HẠ TẦNG ASEAN -->
+  <div class="subsec-label">🌏 So sánh hạ tầng ASEAN (NUS/Cambridge 2024)</div>
+  <div class="table-card">
+    <div class="table-card-header">Bảng so sánh hạ tầng logistics ASEAN</div>
+    <table class="compare-table">
+      <tr><th>Tiêu chí</th><th>Việt Nam</th><th>Singapore</th><th>Malaysia</th><th>Thái Lan</th><th>Indonesia</th></tr>
+      <tr><td>Hạng GTCC</td><td><strong>26</strong></td><td>1</td><td>22</td><td>31</td><td>58</td></tr>
+      <tr><td>Hạng cảng container</td><td>132</td><td>1</td><td>23</td><td>75</td><td>99</td></tr>
+      <tr><td>Khu công nghiệp</td><td><span class="badge-small badge-green">563 (dẫn đầu)</span></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Hạng chính phủ số</td><td>56</td><td>1</td><td>25</td><td>52</td><td>77</td></tr>
+      <tr><td>Chi phí/GDP</td><td><span class="badge-small badge-orange">16,8%</span></td><td>8,5%</td><td>13,0%</td><td>15,5%</td><td>~24%</td></tr>
+    </table>
+  </div>
+
+  <!-- DỰ ÁN TRỌNG ĐIỂM -->
+  <div class="subsec-label">🚀 Dự án hạ tầng trọng điểm 2025</div>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-num">5</div><div class="timeline-title">Hoàn thành Cao tốc Bắc-Nam</div><div class="timeline-text">1.491 km mới 2025, tổng 3.345 km. Thông xe từ Cao Bằng đến Cà Mau. Đường ven biển 1.701 km.</div></div>
+    <div class="timeline-item"><div class="timeline-num">6</div><div class="timeline-title">Lạch Huyện bến 3+4, 5+6</div><div class="timeline-text">Hoàn thành đầu tư bến 3+4, 5+6. Hải Phòng bổ sung 2,8M TEU (+33%). Nâng lên ~900M tấn/năm.</div></div>
+    <div class="timeline-item"><div class="timeline-num">7</div><div class="timeline-title">Sân bay Long Thành GĐ1</div><div class="timeline-text">25M HK/năm + 1,2M tấn HH. T3 TSN hoàn thành 30/4/2025 (20M HK). T2 Nội Bài mở rộng lên 30M lượt.</div></div>
+    <div class="timeline-item"><div class="timeline-num">8</div><div class="timeline-title">Khởi công ĐS Lào Cai–HN–HP</div><div class="timeline-text">390,9 km + 27,9 km nhánh. Khổ 1.435mm, tốc độ 160 km/h. Vận chuyển HK + HH.</div></div>
+    <div class="timeline-item"><div class="timeline-num">9</div><div class="timeline-title">Khu thương mại tự do đầu tiên</div><div class="timeline-text">FTZ Đà Nẵng 1.881 ha (QĐ 1142). FTZ Hải Phòng 6.292 ha (QĐ 4068), gắn logistics quốc tế.</div></div>
+    <div class="timeline-item"><div class="timeline-num">🌿</div><div class="timeline-title">Long Thành: Trung tâm xanh 2026 <span class="new-badge">MỚI</span></div><div class="timeline-text">Thiết bị mặt đất 100% điện. Giảm 20–30% CO₂ (~50.000 tấn/năm). Metro 38km Thủ Thiêm–Long Thành tích hợp.</div></div>
+  </div>
+
+  <div class="tab-footer">
+    <span>⚠️ Lloyd's List 2025: TP.HCM #22, HP #29, Cái Mép #30 (đã xác nhận đúng)</span>
+    <span>Mục tiêu LPI: Top 40 năm 2035 (QĐ 2229) — không phải Top 30 năm 2030</span>
+  </div>
+</div>
+
+<!-- ============================= TAB 3: DỊCH VỤ ============================= -->
+<div class="tab-content" id="tab3">
+  <div class="section-title">Dịch vụ Logistics Việt Nam 2025</div>
+  <div class="section-sub">Nguồn: Bộ Công Thương, VLA, SHS Research, YouNet ECI, TGM Research — Số liệu 2025</div>
+
+  <!-- GROUP 1: Vận tải -->
+  <div class="subsec-label">🚛 Vận tải hàng hóa</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Tổng vận tải</div><div class="kpi-value">3.028</div><div class="kpi-desc">triệu tấn &nbsp;<strong style="color:var(--green)">+14,1%</strong></div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Luân chuyển HH</div><div class="kpi-value">612,3</div><div class="kpi-desc">tỷ tấn.km &nbsp;<strong style="color:var(--green)">+13,1%</strong></div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Đường bộ 2025–2029 <span class="new-badge">MỚI</span></div><div class="kpi-value">1,791M</div><div class="kpi-desc">tấn 2025 — CAGR 6,7%/năm (BMI)</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">ĐTNĐ tăng trưởng <span class="new-badge">MỚI</span></div><div class="kpi-value">+124,9%</div><div class="kpi-desc">so với 2021 — Dự báo 10–12%/năm đến 2030</div></div>
+  </div>
+
+  <!-- GROUP 2: Kho bãi & Chuỗi lạnh -->
+  <div class="subsec-label">🏭 Kho bãi & Chuỗi cung ứng lạnh</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Tổng kho bãi</div><div class="kpi-value">5,8–6M</div><div class="kpi-desc">m² / 1.200–1.300 kho logistics</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Tỷ lệ lấp đầy</div><div class="kpi-value">85–90%</div><div class="kpi-desc">Nhu cầu cao, dự báo tiếp tục tăng</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Cold Chain</div><div class="kpi-value">1,32</div><div class="kpi-desc">tỷ USD — Tăng trưởng mạnh sau COVID</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">3PL thị phần</div><div class="kpi-value">25–30%</div><div class="kpi-desc">4PL 3–5% | Xu hướng tăng mạnh</div></div>
+  </div>
+
+  <!-- GROUP 3: Last-mile -->
+  <div class="subsec-label">📦 Last-mile & Giao hàng chặng cuối</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card purple"><div class="kpi-label">Thị trường Last-mile</div><div class="kpi-value">75–80</div><div class="kpi-desc">nghìn tỷ đồng &nbsp;<strong style="color:var(--green)">+18–20%</strong></div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Đơn hàng/ngày</div><div class="kpi-value">8–9M</div><div class="kpi-desc">Đơn TMĐT logistics — Tăng đều 15–20%/năm</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">TMĐT Q1/2025</div><div class="kpi-value">101,4</div><div class="kpi-desc">nghìn tỷ đồng (4 sàn) — 950,7M sản phẩm</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">TMĐT 9 tháng 2025 <span class="new-badge">MỚI</span></div><div class="kpi-value">305,9</div><div class="kpi-desc">nghìn tỷ đồng (+34,35% cùng kỳ 2024)</div></div>
+  </div>
+
+  <!-- GROUP 4: TMĐT tổng quan -->
+  <div class="subsec-label">🛒 Thương mại điện tử & Logistics số <span class="new-badge">MỚI</span></div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card orange"><div class="kpi-label">TMĐT Việt Nam 2025</div><div class="kpi-value">31</div><div class="kpi-desc">tỷ USD — Gấp >2 lần 2020, 10% tổng bán lẻ</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Người mua sắm online</div><div class="kpi-value">60</div><div class="kpi-desc">triệu người — 73% giao dịch qua di động</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Chi tiêu bình quân</div><div class="kpi-value">400</div><div class="kpi-desc">USD/người/năm — Tăng đều 20–25%/năm</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">TMĐT 2028 (dự báo)</div><div class="kpi-value">49,9</div><div class="kpi-desc">tỷ USD — CAGR 35% từ 2023 (YouNet ECI)</div></div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Tăng trưởng vận tải theo phương thức (%)</div><div class="chart-wrap"><canvas id="chartVantai"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Cơ cấu vận chuyển theo phương thức (%)</div><div class="chart-wrap"><canvas id="chartCocauVT"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Dự báo đường bộ 2025–2029 (triệu tấn) <span class="new-badge">MỚI</span></div><div class="chart-wrap"><canvas id="chartRoadForecast"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Thị phần TMĐT 2024 vs 2025 (%)<span class="new-badge">MỚI</span></div><div class="chart-wrap"><canvas id="chartTMDT"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Cơ cấu kho bãi theo loại (%)</div><div class="chart-wrap"><canvas id="chartKho"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">3PL trong giao nhận: xu hướng tăng trưởng (%)</div><div class="chart-wrap"><canvas id="chart3PL"></canvas></div></div>
+  </div>
+
+  <!-- TABLES -->
+  <div class="subsec-label">🏆 Top doanh nghiệp & Last-mile</div>
+  <div class="charts-grid charts-grid-2">
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Top 10 DN Logistics Việt Nam 2025</div>
+      <table>
+        <tr><th>#</th><th>Doanh nghiệp</th><th>Lĩnh vực</th></tr>
+        <tr><td class="td-rank">1</td><td>Tân Cảng Sài Gòn</td><td>Cảng, kho bãi</td></tr>
+        <tr><td class="td-rank">2</td><td>Gemadept</td><td>Cảng, logistics</td></tr>
+        <tr><td class="td-rank">3</td><td>Transimex</td><td>Giao nhận, kho</td></tr>
+        <tr><td class="td-rank">4</td><td>ITL Corp</td><td>3PL, giao nhận</td></tr>
+        <tr><td class="td-rank">5</td><td>SLP Vietnam</td><td>Kho, logistics</td></tr>
+        <tr><td class="td-rank">6</td><td>DHL Vietnam</td><td>Express, FDI</td></tr>
+        <tr><td class="td-rank">7</td><td>Kuehne+Nagel</td><td>Forwarding</td></tr>
+        <tr><td class="td-rank">8</td><td>Bee Logistics</td><td>Giao nhận</td></tr>
+        <tr><td class="td-rank">9</td><td>Viettel Post</td><td>Chuyển phát</td></tr>
+        <tr><td class="td-rank">10</td><td>Lazada Logistics</td><td>TMĐT</td></tr>
+      </table>
+    </div>
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Last-mile – Thị phần ước tính & BNPL <span class="new-badge">MỚI</span></div>
+      <table>
+        <tr><th>DN / Chỉ số</th><th>Giá trị</th></tr>
+        <tr><td>Shopee Xpress</td><td>~28%</td></tr>
+        <tr><td>J&T Express</td><td>~22%</td></tr>
+        <tr><td>GHN</td><td>~18%</td></tr>
+        <tr><td>GHTK</td><td>~14%</td></tr>
+        <tr><td>Viettel Post</td><td>~10%</td></tr>
+        <tr><td>BNPL VN 2023</td><td class="td-up">2,34 tỷ USD (#3 ĐNA)</td></tr>
+        <tr><td>BNPL VN 2027F</td><td class="td-up">5,9 tỷ USD</td></tr>
+        <tr><td>Tỷ lệ dùng BNPL</td><td>17% (2022) → <strong>49% (2025)</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ĐƯỜNG THỦY NỘI ĐỊA DETAIL -->
+  <div class="subsec-label">🚢 Đường thủy nội địa — Chi tiết 2024 <span class="new-badge">MỚI</span></div>
+  <div class="table-card">
+    <div class="table-card-header">So sánh ĐTNĐ Phía Bắc và Phía Nam</div>
+    <table class="compare-table">
+      <tr><th>Tiêu chí</th><th>Phía Bắc</th><th>Phía Nam</th></tr>
+      <tr><td>Tuyến chính</td><td>Việt Trì–HN–Bắc Ninh–HP (HL1); QN–HP–Ninh Bình</td><td>Cần Thơ–Cái Mép–Cát Lái; Campuchia–HCM–CM-TV</td></tr>
+      <tr><td>Sản lượng container 2024</td><td><strong>>520.000 TEU</strong></td><td><strong>>490.000 TEU</strong></td></tr>
+      <tr><td>Tốc độ tăng trưởng</td><td class="td-up">+11,2%</td><td class="td-up">~23%</td></tr>
+      <tr><td>Chi phí vs đường bộ</td><td class="td-up">Giảm 40–50%</td><td class="td-up">Giảm đến 70%</td></tr>
+      <tr><td>Phương tiện chủ đạo</td><td>Sà lan 36–120 TEU</td><td>Sà lan trọng tải lớn, container lạnh</td></tr>
+    </table>
+  </div>
+
+  <div class="tab-footer">
+    <span>Nguồn: Bộ Công Thương, VLA, YouNet ECI, TGM Research, SHS Research 2025</span>
+    <span>TMĐT: Top 10 TG tăng trưởng nhanh nhất | Top 3 ASEAN | Luật TMĐT hiệu lực 1/7/2026</span>
+  </div>
+</div>
+
+<!-- ============================= TAB 4: DOANH NGHIỆP ============================= -->
+<div class="tab-content" id="tab4">
+  <div class="section-title">Doanh nghiệp & Kết quả khảo sát Logistics 2025</div>
+  <div class="section-sub">Nguồn: Bộ Công Thương — Khảo sát 202 doanh nghiệp sản xuất-thương mại và dịch vụ logistics</div>
+
+  <!-- GROUP 1: Quy mô DN -->
+  <div class="subsec-label">📊 Quy mô thị trường doanh nghiệp</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Tổng DN Logistics</div><div class="kpi-value">34–35K</div><div class="kpi-desc">SMEs chiếm 95% | DN trong nước 88–90%</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">DN mới 10T/2025</div><div class="kpi-value">9.343</div><div class="kpi-desc">vốn đăng ký 91.466 tỷ đồng</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Vốn đăng ký DN mới</div><div class="kpi-value">+215,7%</div><div class="kpi-desc">So với cùng kỳ năm trước</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">logistics.gov.vn</div><div class="kpi-value">10,3M</div><div class="kpi-desc">lượt truy cập năm 2025</div></div>
+  </div>
+
+  <!-- GROUP 2: Mô hình thuê ngoài -->
+  <div class="subsec-label">🔄 Mô hình thuê ngoài & Khảo sát</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">Mẫu khảo sát</div><div class="kpi-value">202</div><div class="kpi-desc">phiếu hợp lệ (217 thu về)</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">DN có 3PL</div><div class="kpi-value">25–30%</div><div class="kpi-desc">4PL 3–5% | Xu hướng tăng mạnh</div></div>
+    <div class="kpi-card purple"><div class="kpi-label">FDI Logistics Nhật</div><div class="kpi-value">35%</div><div class="kpi-desc">Hàn 25% | TQ 20% | Còn lại 20%</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Cảng biển sau sáp nhập</div><div class="kpi-value">67%</div><div class="kpi-desc">23/34 tỉnh có cảng biển (sau sáp nhập)</div></div>
+  </div>
+
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Mô hình thuê ngoài Logistics (PL Model)</div><div class="chart-wrap"><canvas id="chartPL"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Khó khăn của DN logistics (thang Likert 1–5)</div><div class="chart-wrap tall"><canvas id="chartKhoKhan"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Quy mô DN theo số lao động (%)</div><div class="chart-wrap"><canvas id="chartQuymo"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Thời gian hoạt động của DN khảo sát (%)</div><div class="chart-wrap"><canvas id="chartThoigian"></canvas></div></div>
+  </div>
+
+  <!-- KHẢO SÁT LIKERT -->
+  <div class="subsec-label">📋 Kết quả khảo sát Likert & Phân tích nhân tố</div>
+  <div class="charts-grid charts-grid-2">
+    <div class="info-card">
+      <h4>202 DN SX-TM (161 phiếu)</h4>
+      <div class="stat-row"><span class="stat-label">Logistics đầu vào</span><div class="stat-bar-wrap"><div class="stat-bar" style="width:88%"></div></div><span class="stat-value">4,41/5</span></div>
+      <div class="stat-row"><span class="stat-label">Logistics đầu ra</span><div class="stat-bar-wrap"><div class="stat-bar" style="width:87.8%"></div></div><span class="stat-value">4,39/5</span></div>
+      <div class="stat-row"><span class="stat-label">Logistics ngược chiều</span><div class="stat-bar-wrap"><div class="stat-bar" style="width:82.8%"></div></div><span class="stat-value">4,14/5</span></div>
+      <h4 style="margin-top:16px">41 DN Dịch vụ Logistics</h4>
+      <div class="stat-row"><span class="stat-label">Logistics đầu vào</span><div class="stat-bar-wrap"><div class="stat-bar" style="width:89.4%"></div></div><span class="stat-value">4,47/5</span></div>
+      <div class="stat-row"><span class="stat-label">Logistics đầu ra</span><div class="stat-bar-wrap"><div class="stat-bar" style="width:90.2%"></div></div><span class="stat-value">4,51/5</span></div>
+      <div class="stat-row"><span class="stat-label">Logistics ngược chiều</span><div class="stat-bar-wrap"><div class="stat-bar" style="width:86.8%"></div></div><span class="stat-value">4,34/5</span></div>
+    </div>
+    <div class="info-card">
+      <h4>Kết quả phân tích SEM – 6 nhân tố</h4>
+      <div class="factor-grid" style="grid-template-columns:1fr">
+        <div class="factor-card"><div class="factor-icon pos">🟢</div><div class="factor-text"><h5>Nguồn nhân lực (+)</h5><p>Tác động tích cực đến hiệu quả logistics</p></div></div>
+        <div class="factor-card"><div class="factor-icon pos">🟢</div><div class="factor-text"><h5>Công nghệ số (+)</h5><p>Thúc đẩy tối ưu chi phí và quy trình</p></div></div>
+        <div class="factor-card"><div class="factor-icon pos">🟢</div><div class="factor-text"><h5>Cơ sở hạ tầng (+)</h5><p>Nền tảng phát triển dịch vụ logistics</p></div></div>
+        <div class="factor-card"><div class="factor-icon pos">🟢</div><div class="factor-text"><h5>Năng lực động (+)</h5><p>Khả năng thích ứng và mở rộng</p></div></div>
+        <div class="factor-card"><div class="factor-icon pos">🟢</div><div class="factor-text"><h5>Môi trường (+)</h5><p>Thị trường và hội nhập quốc tế</p></div></div>
+        <div class="factor-card"><div class="factor-icon neg">🔴</div><div class="factor-text"><h5>Thể chế (−) — Ngược chiều!</h5><p>Thủ tục hành chính cản trở tăng trưởng</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-card-header">Chỉ số độ tin cậy mô hình SEM/CFA</div>
+    <table>
+      <tr><th>Chỉ số</th><th>Giá trị</th><th>Đánh giá</th></tr>
+      <tr><td>KMO (biến độc lập)</td><td><strong>0,885</strong></td><td class="td-up">Rất tốt (>0,8)</td></tr>
+      <tr><td>EFA – Biến thiên giải thích</td><td><strong>78,4%</strong></td><td class="td-up">Tốt (>60%)</td></tr>
+      <tr><td>CFA: Chi-sq/df</td><td>3,371</td><td class="td-up">Chấp nhận (&lt;5)</td></tr>
+      <tr><td>CFA: CFI / RMSEA</td><td>0,885 / 0,078</td><td class="td-up">Phù hợp</td></tr>
+      <tr><td>SEM: Chi-sq/df</td><td>3,442</td><td class="td-up">Chấp nhận (&lt;5)</td></tr>
+      <tr><td>SEM: CFI / RMSEA</td><td>0,882 / 0,079</td><td class="td-up">Phù hợp</td></tr>
+    </table>
+  </div>
+
+  <div class="tab-footer">
+    <span>Nguồn: Bộ Công Thương — Khảo sát 2025 | KS Likert 202 DN: SEM 6 nhân tố</span>
+    <span>Sau sáp nhập tỉnh (1/7/2025): 23/34 tỉnh có cảng biển = 67% cả nước</span>
+  </div>
+</div>
+
+<!-- ============================= TAB 5: LOGISTICS THÔNG MINH ============================= -->
+<div class="tab-content" id="tab5">
+  <div class="section-title">Logistics Thông Minh & Chuyển đổi số — Chương VII</div>
+  <div class="section-sub">Nguồn: Fact.MR, Bộ Công Thương, The Vietnam Logistics, SHS Research 2025</div>
+
+  <!-- GROUP 1: Thị trường toàn cầu -->
+  <div class="subsec-label">🌐 Thị trường Smart Logistics toàn cầu</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">TT Smart Logistics TG 2024</div><div class="kpi-value">32,35</div><div class="kpi-desc">tỷ USD (Fact.MR)</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Dự báo 2034</div><div class="kpi-value">251,26</div><div class="kpi-desc">tỷ USD &nbsp;<strong style="color:var(--green)">CAGR 22,8%</strong></div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Smart Logistics EU 2030</div><div class="kpi-value">24,86</div><div class="kpi-desc">tỷ USD — CAGR 13,44%</div></div>
+    <div class="kpi-card orange"><div class="kpi-label">Amazon Robot</div><div class="kpi-value">750K+</div><div class="kpi-desc">robot kho — Giảm 25% chi phí, tiết kiệm 10B/năm 2030</div></div>
+  </div>
+
+  <!-- GROUP 2: CĐS tại Việt Nam -->
+  <div class="subsec-label">🇻🇳 Chuyển đổi số tại Việt Nam</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue"><div class="kpi-label">DN VN dùng CĐS</div><div class="kpi-value">61%</div><div class="kpi-desc">đến hết năm 2024</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Giảm CP nhờ CĐS</div><div class="kpi-value">-23%</div><div class="kpi-desc">chi phí logistics</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Rút ngắn xử lý</div><div class="kpi-value">-35%</div><div class="kpi-desc">thời gian đơn hàng</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">DN triển khai toàn diện</div><div class="kpi-value">60%</div><div class="kpi-desc">trong khảo sát DN Việt Nam</div></div>
+  </div>
+
+  <!-- GROUP 3: Logistics Xanh (MỚI) -->
+  <div class="subsec-label">🌿 Logistics xanh — xu hướng 2025–2026 <span class="new-badge">MỚI</span></div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card green"><div class="kpi-label">AI tối ưu tuyến đường</div><div class="kpi-value">53%</div><div class="kpi-desc">DN áp dụng — Dự báo tăng 50% năm 2026</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Phương tiện sạch (EV/LNG)</div><div class="kpi-value">38%</div><div class="kpi-desc">DN lớn — Tiết kiệm 20–30% nhiên liệu</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Kho bãi xanh</div><div class="kpi-value">25%</div><div class="kpi-desc">DN áp dụng — Dự báo tăng 40% năm 2026 (-15% CP điện)</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Công trình đạt chuẩn xanh</div><div class="kpi-value">780+</div><div class="kpi-desc">cuối 2025 — tăng ~20% — nhiều TT logistics</div></div>
+  </div>
+
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Thị trường Smart Logistics toàn cầu 2024–2034 (tỷ USD)</div><div class="chart-wrap"><canvas id="chartSmartLog"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Mức độ triển khai CĐS tại DN Việt Nam (%)</div><div class="chart-wrap"><canvas id="chartCDS"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Radar: Ứng dụng công nghệ VN vs Thế giới (điểm/100)</div><div class="chart-wrap tall"><canvas id="chartRadar"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">6 cấp độ trưởng thành số của DN Logistics VN (%)</div><div class="chart-wrap"><canvas id="chartTruongthanh"></canvas></div></div>
+  </div>
+
+  <!-- LOGISTICS XANH DETAIL -->
+  <div class="subsec-label">🌱 Chi tiết Logistics xanh & CBAM <span class="new-badge">MỚI</span></div>
+  <div class="charts-grid charts-grid-2">
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Phân khúc Logistics Xanh 2025 (Nguồn: The Vietnam Logistics)</div>
+      <table>
+        <tr><th>Phân khúc</th><th>Áp dụng 2025</th><th>TT 2026</th><th>Lợi ích</th></tr>
+        <tr><td>Xe điện/LNG</td><td>38% DN lớn</td><td class="td-up">30%</td><td>Tiết kiệm 20–30% nhiên liệu</td></tr>
+        <tr><td>Kho xanh (NL tái tạo)</td><td>25%</td><td class="td-up">40%</td><td>Giảm 15% chi phí điện</td></tr>
+        <tr><td>AI tối ưu tuyến</td><td>53%</td><td class="td-up">50%</td><td>-15% nhiên liệu, -25% thời gian</td></tr>
+        <tr><td>Cảng xanh (cẩu điện)</td><td>20% cảng lớn</td><td class="td-up">35%</td><td>Tân Cảng: 1,5–2M USD/năm</td></tr>
+      </table>
+    </div>
+    <div class="info-card" style="margin-bottom:0">
+      <h4>🌍 CBAM EU & Áp lực xanh hóa 2026</h4>
+      <ul class="info-list">
+        <li><strong>CBAM EU áp dụng đầy đủ từ 1/1/2026</strong>: Yêu cầu chứng chỉ carbon cho sắt thép, xi măng, nhôm</li>
+        <li>Phạt vi phạm: <strong>20–30% giá trị hàng hóa</strong> hoặc <strong>5–20 EUR/tấn CO₂</strong></li>
+        <li><strong>E10 bắt buộc toàn quốc từ 1/6/2026</strong> (TT 50/TT-BCT) — thúc đẩy xe tải hybrid/điện</li>
+        <li>Long Thành: Thiết bị mặt đất <strong>100% điện</strong> — giảm ~50.000 tấn CO₂/năm</li>
+        <li>ePort Tân Cảng: xử lý <strong>15–20 phút</strong>, tiết kiệm <strong>1,5–2M USD/năm</strong></li>
+        <li>AI giảm <strong>15% nhiên liệu</strong> và <strong>25% thời gian</strong> giao hàng</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KINH NGHIỆM QUỐC TẾ -->
+  <div class="subsec-label">🌏 Kinh nghiệm quốc tế — Logistics Thông Minh</div>
+  <div class="charts-grid charts-grid-2">
+    <div class="info-card">
+      <h4>🇨🇳 Trung Quốc & 🇰🇷 Hàn Quốc</h4>
+      <ul class="info-list">
+        <li>AI Park Bắc Kinh: <strong>2 tỷ USD</strong> đầu tư</li>
+        <li>JD.com doanh thu 2024: <strong>182,8 tỷ NDT</strong></li>
+        <li>Robot kho Côn Sơn: <strong>10.000 robot</strong> — độ chính xác 99,99%</li>
+        <li>Busan AI+IoT: độ đúng giờ <strong>79%</strong>, lợi nhuận ~7,3M USD/năm</li>
+        <li>UNI-PASS: 430M tờ khai/năm — XK từ >1 ngày → <strong>1,5 phút</strong></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🇩🇪 Đức & 🇸🇬 Singapore & 🇺🇸 Mỹ</h4>
+      <ul class="info-list">
+        <li>Hamburg: <strong>8,5M TEU/năm</strong> — 7.000 tàu container</li>
+        <li>Singapore Tuas: <strong>1.000+ xe tự hành</strong>, ~1.000 cần cẩu tự động</li>
+        <li>Amazon robot: <strong>750K+</strong> — tiết kiệm 10B USD/năm 2030</li>
+        <li>CĐS Logistics Mỹ 2024: <strong>18 tỷ USD</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DN VIỆT NAM TIÊU BIỂU -->
+  <div class="subsec-label">🏆 DN Việt Nam tiêu biểu áp dụng Logistics Thông Minh</div>
+  <div class="table-card">
+    <div class="table-card-header">Top 6 DN Việt Nam áp dụng Smart Logistics</div>
+    <table>
+      <tr><th>Doanh nghiệp</th><th>Công nghệ áp dụng</th><th>Kết quả chính</th></tr>
+      <tr><td><strong>Tân Cảng Sài Gòn</strong></td><td>ePort AI (Pi), TOPX, Big Data, IoT Autogate</td><td>NS +25% | Container -40% | CP -15%</td></tr>
+      <tr><td><strong>VIMC</strong></td><td>TOS, IoT, Cloud ERP, Smartgate, RPA, eDO</td><td>Ùn tắc -30% | Lịch trình 95%</td></tr>
+      <tr><td><strong>Viettel Post</strong></td><td>AI chatbot, Blockchain, Big Data, AGV, DWS</td><td>Giao hàng +20% | Khiếu nại -35%</td></tr>
+      <tr><td><strong>Vietnam Airlines</strong></td><td>AI Forecasting, Digital Twin, IoT, Blockchain</td><td>Mất mát HH -32% | Tải trọng +18%</td></tr>
+      <tr><td><strong>GHTK</strong></td><td>ML tuyến đường, Chatbot, Camera AI, IoT >100K</td><td>Tự động hóa toàn trình | Big Data địa chỉ</td></tr>
+      <tr><td><strong>SuperPort™ (T&T+YCH)</strong></td><td>AI chứng từ, AVG, Robot RL, AMR</td><td>Năng suất +35% | Sai sót -50%</td></tr>
+    </table>
+  </div>
+
+  <div class="tab-footer">
+    <span>Nguồn: Fact.MR, Bộ Công Thương, The Vietnam Logistics, SHS Research 2025</span>
+    <span>CBAM EU áp dụng đầy đủ 1/1/2026 | E10 bắt buộc 1/6/2026</span>
+  </div>
+</div>
+
+<!-- ============================= TAB 6: NHÂN LỰC ============================= -->
+<div class="tab-content" id="tab6">
+  <div class="section-title">Nhân lực Logistics & Phát triển Địa phương</div>
+  <div class="section-sub">Nguồn: Bộ Công Thương, VLA, Chiến lược Logistics 2025–2035 (QĐ 2229/QĐ-TTg)</div>
+
+  <!-- GROUP 1: Nhân lực -->
+  <div class="subsec-label">👥 Nhân lực & Đào tạo</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card orange"><div class="kpi-label">Thiếu hụt NL 2030</div><div class="kpi-value">~1M</div><div class="kpi-desc">>1 triệu nhân lực cần bổ sung</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">CSĐT đại học</div><div class="kpi-value">>70</div><div class="kpi-desc">cơ sở đào tạo logistics</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Lương SV mới ra trường</div><div class="kpi-value">~9M</div><div class="kpi-desc">đồng/tháng (thị trường 2025)</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">DN tự đào tạo</div><div class="kpi-value">85,7%</div><div class="kpi-desc">Tỷ lệ DN tự tổ chức đào tạo</div></div>
+  </div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card purple"><div class="kpi-label">FDI Logistics (Nhật Bản)</div><div class="kpi-value">35%</div><div class="kpi-desc">Hàn Quốc 25% | Trung Quốc 20%</div></div>
+    <div class="kpi-card green"><div class="kpi-label">logistics.gov.vn</div><div class="kpi-value">10,3M</div><div class="kpi-desc">lượt truy cập năm 2025</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Sau sáp nhập tỉnh</div><div class="kpi-value">23/34</div><div class="kpi-desc">tỉnh có cảng biển = 67% cả nước</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Đường biển chiếm</div><div class="kpi-value">~60%</div><div class="kpi-desc">xuất khẩu & ~54% nhập khẩu của VN</div></div>
+  </div>
+
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Dự báo thiếu hụt nhân lực Logistics 2027 & 2030 (người)</div><div class="chart-wrap"><canvas id="chartNhanLuc"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">FDI Logistics theo quốc gia nguồn (%)</div><div class="chart-wrap"><canvas id="chartFDILog"></canvas></div></div>
+  </div>
+  <div class="charts-grid charts-grid-2">
+    <div class="chart-card"><div class="chart-title">Lưu lượng logistics.gov.vn 2020–2025 (triệu lượt)</div><div class="chart-wrap"><canvas id="chartGovVN"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Chương trình đào tạo logistics ĐH (%)</div><div class="chart-wrap"><canvas id="chartDaotao"></canvas></div></div>
+  </div>
+
+  <!-- ĐỊA PHƯƠNG -->
+  <div class="subsec-label">🏙️ Địa phương trọng điểm Logistics</div>
+  <div class="kpi-grid kpi-grid-4">
+    <div class="kpi-card blue">
+      <div class="kpi-label">🏙️ Hải Phòng</div>
+      <div class="kpi-value" style="font-size:18px">GRDP #1</div>
+      <div class="kpi-desc">2 chữ số 10 năm liên tiếp | PCI 2024: #1 QG<br>FDI 2023: 3,5B USD | FTZ: 6.292 ha</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-label">🏙️ TP.HCM</div>
+      <div class="kpi-value" style="font-size:18px">21,8M TEU</div>
+      <div class="kpi-desc">#22 TG | 356M tấn<br>Vành đai 3 thông xe 19/12/2025</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">🏙️ Cần Thơ</div>
+      <div class="kpi-value" style="font-size:18px">48h→15h</div>
+      <div class="kpi-desc">Mekong Express (từ 30/5/2025)<br>Cảng Cái Cui: 8M tấn/năm</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-label">🏙️ Đà Nẵng</div>
+      <div class="kpi-value" style="font-size:18px">FTZ 1.881ha</div>
+      <div class="kpi-desc">QĐ 1142/QĐ-TTg 13/6/2025<br>Hành lang Kinh tế Đông-Tây</div>
+    </div>
+  </div>
+
+  <!-- CHIẾN LƯỢC 2025-2035 -->
+  <div class="subsec-label">🎯 Chiến lược Logistics 2025–2035 (QĐ 2229/QĐ-TTg)</div>
+  <div class="charts-grid charts-grid-2">
+    <div class="table-card" style="margin-bottom:0">
+      <div class="table-card-header">Mục tiêu đến 2035</div>
+      <table>
+        <tr><th>Mục tiêu</th><th>Chỉ tiêu</th></tr>
+        <tr><td>Tăng trưởng ngành</td><td class="td-up"><strong>12–15%/năm</strong></td></tr>
+        <tr><td>Chi phí/GDP</td><td class="td-up"><strong>12–15%</strong></td></tr>
+        <tr><td>Tỷ lệ thuê ngoài</td><td class="td-up"><strong>70–80%</strong></td></tr>
+        <tr><td>CĐS doanh nghiệp</td><td class="td-up"><strong>≥80%</strong></td></tr>
+        <tr><td>Trung tâm Logistics QT</td><td class="td-up"><strong>≥5 TTLQ</strong></td></tr>
+        <tr><td>Hạng LPI <span style="color:var(--orange);font-size:10px">⚠️ QĐ 2229</span></td><td class="td-up"><strong>Top 40 năm 2035</strong></td></tr>
+        <tr><td>Đóng góp GDP 2030</td><td class="td-up"><strong>6–8%</strong></td></tr>
+      </table>
+    </div>
+    <div class="info-card" style="margin-bottom:0">
+      <h4>🗓️ Lộ trình CĐS cho DN (4 giai đoạn)</h4>
+      <ul class="info-list" style="gap:12px">
+        <li><strong>GĐ 1 — Chuẩn hóa quy trình:</strong> Tiền số hóa, chuẩn hóa vận hành nội bộ</li>
+        <li><strong>GĐ 2 — Số hóa dữ liệu & quy trình:</strong> WMS, TMS, ERP, E-Port toàn diện</li>
+        <li><strong>GĐ 3 — Tự động hóa báo cáo:</strong> BI Dashboard real-time, tự động hóa báo cáo</li>
+        <li><strong>GĐ 4 — Tối ưu hóa AI/ML:</strong> Dự báo nhu cầu, tối ưu tuyến, robot kho, Digital Twin</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SỰ KIỆN -->
+  <div class="subsec-label">📅 10 Sự kiện Logistics Việt Nam nổi bật 2025</div>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-num">1</div><div class="timeline-title">Chiến lược Logistics 2025-2035 (QĐ 2229)</div><div class="timeline-text">Ban hành 09/10/2025. Bản chiến lược đầu tiên của ngành. Mục tiêu: VN trở thành Trung tâm Logistics hàng đầu ASEAN và thế giới.</div></div>
+    <div class="timeline-item"><div class="timeline-num">2</div><div class="timeline-title">Đại hội FIATA World Congress 2025 tại Hà Nội</div><div class="timeline-text">06–10/10/2025. Lần đầu VN đăng cai. 1.000+ đại biểu từ 80+ quốc gia. Chủ đề: "Green & Resilient Logistics".</div></div>
+    <div class="timeline-item"><div class="timeline-num">3</div><div class="timeline-title">Diễn đàn Logistics Việt Nam 2025</div><div class="timeline-text">28-29/11/2025 tại Đà Nẵng. Chủ đề "Vươn mình tiến vào kỷ nguyên mới". Tái khởi động EWEC.</div></div>
+    <div class="timeline-item"><div class="timeline-num">4</div><div class="timeline-title">Triển lãm Quốc tế Logistics VN 2025</div><div class="timeline-text">31/7–02/8/2025, TP.HCM. 480 gian hàng từ 20+ quốc gia. Trình diễn robot tự động hóa kho.</div></div>
+    <div class="timeline-item"><div class="timeline-num">5</div><div class="timeline-title">Luật TMĐT 2026 thông qua</div><div class="timeline-text">Quốc hội thông qua 10/12/2025 (Luật 122/2025/QH15). Hiệu lực 1/7/2026. Siết chặt quản lý sàn, bảo vệ người tiêu dùng.</div></div>
+    <div class="timeline-item"><div class="timeline-num">10</div><div class="timeline-title">Thành lập Hiệp hội Logistics địa phương</div><div class="timeline-text">Đồng Nai (01/12), Huế (19/12), Đà Nẵng (28/11/2025). VN nay có hiệp hội tại HN, HP, Huế, ĐN, Đồng Nai, TP.HCM.</div></div>
+  </div>
+
+  <div class="tab-footer">
+    <span>Nguồn: QĐ 2229/QĐ-TTg (09/10/2025) | VLA | Bộ Công Thương</span>
+    <span>⚠️ LPI Mục tiêu: Top 40 năm 2035 (QĐ 2229/QĐ-TTg) — không phải Top 30 năm 2030</span>
+  </div>
+</div>
+
+<!-- ============================= SCRIPTS ============================= -->
+<script>
+// Helper
+const C = (id) => document.getElementById(id).getContext('2d');
+const gridColor = 'rgba(255,255,255,0.05)';
+const tick = {color:'#6B89A8',font:{size:10,family:'Be Vietnam Pro'}};
+const blue='#2D8FE8',orange='#E8621A',gold='#F0B429',teal='#0FA3B1',green='#2CB67D',purple='#8B5CF6';
+
+// Tab switching
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============== TAB 1 CHARTS ==============
+// IIP
+new Chart(C('chartIIP'),{type:'bar',data:{labels:['2019','2020','2021','2022','2023','2024','2025'],datasets:[{label:'IIP %',data:[8.9,3.4,4.8,7.8,1.5,8.3,9.4],backgroundColor:[blue,blue,blue,blue,blue,blue,'rgba(45,143,232,0.95)'],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// Luân chuyển HH
+new Chart(C('chartLCHH'),{type:'bar',data:{labels:['Q1-23','Q2-23','Q3-23','Q4-23','Q1-24','Q2-24','Q3-24','Q4-24','Q1-25'],datasets:[{label:'Tỷ tấn.km',data:[140.2,148.3,152.1,158.6,155.3,162.4,168.7,175.2,181.9],backgroundColor:teal,borderRadius:4,borderSkipped:false,yAxisID:'y'},{type:'line',label:'% tăng trưởng',data:[8.2,9.1,10.3,11.2,10.8,9.5,10.9,10.5,13.1],borderColor:gold,backgroundColor:'transparent',tension:.4,yAxisID:'y1',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:tick},y1:{position:'right',grid:{display:false},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// FDI
+new Chart(C('chartFDI'),{type:'line',data:{labels:['2021','2022','2023','2024','2025'],datasets:[{label:'FDI thực hiện (tỷ USD)',data:[19.74,22.4,23.18,25.35,27.62],borderColor:green,backgroundColor:'rgba(44,182,125,.15)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:green}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'B'}}}}});
+
+// TT Logistics
+new Chart(C('chartTTLog'),{type:'line',data:{labels:['2024','2025','2026','2027','2028','2029','2030','2031','2032','2033','2034'],datasets:[{label:'TG (nghìn tỷ USD)',data:[10.41,11.23,12.14,13.14,14.23,15.41,16.68,18.08,19.58,21.22,22.98],borderColor:blue,backgroundColor:'rgba(45,143,232,.15)',fill:true,tension:.4,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'K T'}}}}});
+
+// ============== TAB 2 CHARTS ==============
+// Cao tốc
+new Chart(C('chartCaotoc'),{type:'bar',data:{labels:['2020','2021','2022','2023','2024','2025','2030F'],datasets:[{label:'Tổng cao tốc (km)',data:[1163,1292,1634,1822,2312,3803,5000],backgroundColor:[blue,blue,blue,blue,blue,orange,gold],borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v.toLocaleString()+'km'}}}}});
+
+// LPI lịch sử
+new Chart(C('chartLPI'),{type:'line',data:{labels:['2007','2010','2012','2014','2016','2018','2023'],datasets:[{label:'LPI Điểm',data:[2.89,2.96,3.00,3.15,2.98,3.27,3.30],borderColor:purple,backgroundColor:'rgba(139,92,246,.15)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:purple},{label:'Hạng',data:[53,53,53,48,64,39,43],borderColor:gold,backgroundColor:'transparent',tension:.4,pointRadius:4,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:tick},y1:{position:'right',reverse:true,grid:{display:false},ticks:{...tick,callback:v=>'#'+v}}}}});
+
+// LPI ASEAN
+new Chart(C('chartLPIASEAN'),{type:'bar',data:{labels:['Singapore','Malaysia','Thái Lan','Việt Nam','Philippines','Indonesia','Campuchia'],datasets:[{label:'LPI 2023',data:[4.30,3.50,3.51,3.30,3.26,3.15,2.68],backgroundColor:[green,teal,blue,orange,gold,purple,'rgba(155,179,208,.5)'],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:{...tick,callback:v=>v.toFixed(1)},min:2,max:5},y:{grid:{color:gridColor},ticks:tick}}}});
+
+// Chi phí/GDP
+new Chart(C('chartChiphi'),{type:'bar',data:{labels:['VN','Thái Lan','Malaysia','TG bình quân','Singapore'],datasets:[{label:'Chi phí Logistics/GDP (%)',data:[16.8,15.5,13.0,10.7,8.5],backgroundColor:[orange,gold,teal,blue,green],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// Đội bay
+new Chart(C('chartFleet'),{type:'bar',data:{labels:['2024','2025E','2026F','2027F'],datasets:[{label:'Vietnam Airlines',data:[85,90,98,110],backgroundColor:blue,borderRadius:4,borderSkipped:false,stack:'fleet'},{label:'Vietjet Air',data:[75,85,102,115],backgroundColor:orange,borderRadius:4,borderSkipped:false,stack:'fleet'},{label:'Bamboo',data:[10,7,7,7],backgroundColor:gold,borderRadius:4,borderSkipped:false,stack:'fleet'},{label:'Vietravel',data:[3,4,6,8],backgroundColor:teal,borderRadius:4,borderSkipped:false,stack:'fleet'},{label:'Sun PhuQuoc',data:[0,7,15,20],backgroundColor:green,borderRadius:4,borderSkipped:false,stack:'fleet'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+' chiếc'},stacked:true}}}});
+
+// Lộ trình HT 2025→2030
+new Chart(C('chartLotrinh'),{type:'bar',data:{labels:['Cao tốc (km)','Container (M TEU)','ĐS Tuyến','Metro Tuyến','Sân bay'],datasets:[{label:'2025 Hiện tại',data:[3803,34.36,7,2,22],backgroundColor:'rgba(45,143,232,.6)',borderRadius:4,borderSkipped:false},{label:'2030 Mục tiêu',data:[5000,42,14,10,31],backgroundColor:gold,borderRadius:4,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:tick}}}});
+
+// ============== TAB 3 CHARTS ==============
+// Vận tải tăng trưởng
+new Chart(C('chartVantai'),{type:'bar',data:{labels:['Đường bộ','Đường sắt','Đường biển','Đường thủy NĐ','Hàng không'],datasets:[{label:'Tăng trưởng 2025 (%)',data:[15.2,8.3,12.1,18.4,14.8],backgroundColor:[blue,gold,teal,green,orange],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// Cơ cấu VT
+new Chart(C('chartCocauVT'),{type:'doughnut',data:{labels:['Đường bộ 77,8%','Đường thủy NĐ 15,33%','Đường biển 4,2%','Hàng không 0,67%','Đường sắt 2,0%'],datasets:[{data:[77.8,15.33,4.2,0.67,2.0],backgroundColor:[blue,green,teal,orange,gold],hoverOffset:8,borderWidth:2,borderColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10},padding:8}}}}});
+
+// Road forecast
+new Chart(C('chartRoadForecast'),{type:'line',data:{labels:['2025','2026','2027','2028','2029'],datasets:[{label:'VT Đường bộ (triệu tấn)',data:[1791,1921,2063,2212,2369],borderColor:orange,backgroundColor:'rgba(232,98,26,.15)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:orange}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v.toLocaleString()}}}}});
+
+// TMĐT thị phần
+new Chart(C('chartTMDT'),{type:'bar',data:{labels:['Shopee','TikTok Shop','Lazada','Tiki'],datasets:[{label:'2024 (%)',data:[66.7,26.9,5.5,0.9],backgroundColor:'rgba(45,143,232,.6)',borderRadius:4,borderSkipped:false},{label:'2025 (%)',data:[55,42,3,null],backgroundColor:orange,borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// Kho bãi
+new Chart(C('chartKho'),{type:'doughnut',data:{labels:['Kho thường','Kho lạnh','Kho ngoại quan','Cross-dock'],datasets:[{data:[65,15,12,8],backgroundColor:[blue,teal,gold,orange],hoverOffset:8,borderWidth:2,borderColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10},padding:8}}}}});
+
+// 3PL
+new Chart(C('chart3PL'),{type:'line',data:{labels:['2019','2020','2021','2022','2023','2024','2025'],datasets:[{label:'3PL thị phần (%)',data:[18,19,21,22,24,26,28],borderColor:teal,backgroundColor:'rgba(15,163,177,.15)',fill:true,tension:.4,pointRadius:4},{label:'Outsourcing tổng (%)',data:[55,56,58,60,62,65,68],borderColor:gold,backgroundColor:'transparent',tension:.4,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// ============== TAB 4 CHARTS ==============
+// PL Model
+new Chart(C('chartPL'),{type:'doughnut',data:{labels:['1PL (tự vận chuyển)','2PL (thuê đơn lẻ)','3PL (thuê trọn gói)','4PL (quản lý toàn chuỗi)'],datasets:[{data:[35,38,22,5],backgroundColor:[blue,teal,orange,gold],hoverOffset:8,borderWidth:2,borderColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10},padding:6}}}}});
+
+// Khó khăn DN
+new Chart(C('chartKhoKhan'),{type:'bar',data:{labels:['Chi phí logistics cao','Hạ tầng chưa đồng bộ','Thiếu nhân lực CL','Thủ tục hành chính','Công nghệ lạc hậu','Thị trường cạnh tranh','Thiếu vốn đầu tư'],datasets:[{label:'Mức độ khó khăn (1-5)',data:[4.23,3.98,3.87,3.76,3.65,3.54,3.41],backgroundColor:[orange,orange,blue,blue,teal,teal,green],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick,min:2.5,max:5},y:{grid:{color:gridColor},ticks:{...tick,font:{size:9}}}}}});
+
+// Quy mô DN
+new Chart(C('chartQuymo'),{type:'pie',data:{labels:['<10 NV','10-50 NV','51-200 NV','201-500 NV','>500 NV'],datasets:[{data:[28,42,20,7,3],backgroundColor:[blue,teal,green,gold,orange],borderWidth:2,borderColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10}}}}}});
+
+// Thời gian hoạt động
+new Chart(C('chartThoigian'),{type:'pie',data:{labels:['<3 năm','3-5 năm','6-10 năm','11-20 năm','>20 năm'],datasets:[{data:[12,18,28,27,15],backgroundColor:[orange,gold,teal,blue,green],borderWidth:2,borderColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10}}}}}});
+
+// ============== TAB 5 CHARTS ==============
+// Smart Logistics
+new Chart(C('chartSmartLog'),{type:'line',data:{labels:['2024','2025','2026','2027','2028','2029','2030','2031','2032','2033','2034'],datasets:[{label:'TG (tỷ USD)',data:[32.35,39.73,48.81,59.95,73.63,90.45,111.12,136.5,167.72,206.08,251.26],borderColor:blue,backgroundColor:'rgba(45,143,232,.15)',fill:true,tension:.4,pointRadius:3},{label:'EU (tỷ USD)',data:[12.5,13.8,15.2,16.8,18.5,20.3,22.3,null,null,null,24.86],borderColor:purple,backgroundColor:'transparent',tension:.4,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'B'}}}}});
+
+// CĐS tại VN
+new Chart(C('chartCDS'),{type:'bar',data:{labels:['Dùng phần mềm cơ bản','CĐS một phần','Triển khai toàn diện','Chưa CĐS'],datasets:[{label:'DN Việt Nam (%)',data:[35,26,60,15],backgroundColor:[blue,teal,green,orange],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// Radar
+new Chart(C('chartRadar'),{type:'radar',data:{labels:['IoT','AI/ML','Big Data','Blockchain','Robot','Cloud','WMS/TMS'],datasets:[{label:'Thế giới',data:[78,82,76,65,71,88,80],borderColor:blue,backgroundColor:'rgba(45,143,232,.2)',pointBackgroundColor:blue,pointRadius:4},{label:'Việt Nam',data:[45,38,42,22,28,58,52],borderColor:orange,backgroundColor:'rgba(232,98,26,.2)',pointBackgroundColor:orange,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{r:{grid:{color:gridColor},angleLines:{color:gridColor},pointLabels:{color:'#9BB3D0',font:{size:10}},ticks:{display:false},min:0,max:100}}}});
+
+// Trưởng thành số
+new Chart(C('chartTruongthanh'),{type:'bar',data:{labels:['Cấp 1\nSơ khai','Cấp 2\nCơ bản','Cấp 3\nĐang CĐS','Cấp 4\nSố hóa','Cấp 5\nThông minh','Cấp 6\nDẫn đầu'],datasets:[{label:'DN Việt Nam (%)',data:[18,22,35,15,8,2],backgroundColor:[orange,gold,blue,teal,green,purple],borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:{...tick,font:{size:9}}},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'%'}}}}});
+
+// ============== TAB 6 CHARTS ==============
+// Nhân lực
+new Chart(C('chartNhanLuc'),{type:'bar',data:{labels:['Hiện tại (2025)','2027 (dự báo)','2030 (dự báo)'],datasets:[{label:'Cung (nghìn người)',data:[200,250,320],backgroundColor:blue,borderRadius:5,borderSkipped:false},{label:'Cầu (nghìn người)',data:[235,480,1200],backgroundColor:orange,borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#9BB3D0',font:{size:10}}}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'K'}}}}});
+
+// FDI logistics
+new Chart(C('chartFDILog'),{type:'doughnut',data:{labels:['Nhật Bản 35%','Hàn Quốc 25%','Trung Quốc 20%','Singapore 12%','Khác 8%'],datasets:[{data:[35,25,20,12,8],backgroundColor:[blue,orange,gold,teal,purple],borderWidth:2,borderColor:'#0A1628',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10},padding:8}}}}});
+
+// logistics.gov.vn
+new Chart(C('chartGovVN'),{type:'line',data:{labels:['2020','2021','2022','2023','2024','2025'],datasets:[{label:'Lượt truy cập (triệu)',data:[2.1,3.4,5.2,7.3,8.9,10.3],borderColor:teal,backgroundColor:'rgba(15,163,177,.15)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:teal}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor},ticks:tick},y:{grid:{color:gridColor},ticks:{...tick,callback:v=>v+'M'}}}}});
+
+// Đào tạo
+new Chart(C('chartDaotao'),{type:'pie',data:{labels:['Quản trị logistics','Khai thác vận tải','Ngoại thương','Kinh tế vận tải','Khác'],datasets:[{data:[32,28,22,12,6],backgroundColor:[blue,teal,orange,gold,green],borderWidth:2,borderColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#9BB3D0',font:{size:10}}}}}});
+</script>
+</body>
+</html>
